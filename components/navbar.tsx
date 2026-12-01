@@ -37,13 +37,6 @@ export function Navbar() {
 
         <div className="hidden items-center gap-3 md:flex">
           <Button
-            variant="ghost"
-            asChild
-            className="font-mono text-xs tracking-widest uppercase"
-          >
-            <Link href="/login">Log in</Link>
-          </Button>
-          <Button
             asChild
             className="rounded-sm font-mono text-xs tracking-widest uppercase box-glow"
           >
@@ -76,13 +69,6 @@ export function Navbar() {
               </a>
             ))}
             <div className="mt-4 flex flex-col gap-2">
-              <Button
-                variant="ghost"
-                asChild
-                className="font-mono text-xs tracking-widest uppercase"
-              >
-                <Link href="/login">Log in</Link>
-              </Button>
               <Button
                 asChild
                 className="font-mono text-xs tracking-widest uppercase"

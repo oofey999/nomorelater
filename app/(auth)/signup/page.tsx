@@ -1,6 +1,5 @@
 "use client"
 
-import Link from "next/link"
 import { useState } from "react"
 import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
@@ -32,11 +31,14 @@ export default function SignupPage() {
       return
     }
 
-    const { error } = await supabase.auth.signUp({ email, password })
+    const { data, error } = await supabase.auth.signUp({ email, password })
 
     if (error) {
       setError(error.message)
       setIsLoading(false)
+    } else if (data.session) {
+      // Email confirmation is disabled — the account is active immediately.
+      router.push("/dashboard")
     } else {
       setSuccess(true)
     }
@@ -54,7 +56,7 @@ export default function SignupPage() {
           </CardTitle>
           <CardDescription>
             A confirmation link is on its way. Click it to activate your
-            account, then log in.
+            account.
           </CardDescription>
         </CardHeader>
       </Card>
@@ -120,16 +122,6 @@ export default function SignupPage() {
             {isLoading ? "Opening..." : "Enter the system"}
           </Button>
         </form>
-
-        <p className="mt-6 text-center font-mono text-xs text-muted-foreground">
-          Already inside?{" "}
-          <Link
-            href="/login"
-            className="font-medium text-foreground hover:text-primary"
-          >
-            Sign in
-          </Link>
-        </p>
       </CardContent>
     </Card>
   )
