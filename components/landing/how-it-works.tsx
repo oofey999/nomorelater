@@ -1,66 +1,54 @@
-import { ListTodo, Sparkles, TrendingUp } from "lucide-react"
+"use client"
 
 const steps = [
   {
-    icon: ListTodo,
-    step: "01",
-    title: "Add your tasks",
-    description: "Dump all your to-dos into NoMoLater. Don't worry about organizing — we'll help with that.",
+    step: "STEP 01",
+    title: "Dump your tasks",
+    description:
+      "Write everything down. Don't organize upfront — the system sorts it for you.",
   },
   {
-    icon: Sparkles,
-    step: "02",
-    title: "Let NoMoLater analyze your patterns",
-    description: "Our AI learns when you work best, what causes delays, and how to optimize your schedule.",
+    step: "STEP 02",
+    title: "Work the list",
+    description:
+      "Complete tasks, and the analytics start reading your real patterns: when you stall, what you avoid, where you win.",
   },
   {
-    icon: TrendingUp,
-    step: "03",
-    title: "Build better habits day by day",
-    description: "Follow personalized recommendations and watch your productivity soar as you build lasting habits.",
+    step: "STEP 03",
+    title: "Train the loop",
+    description:
+      "Run the CBT modules when you feel stuck. In a few minutes, clear the emotional block that keeps you deferring.",
   },
 ]
 
 export function HowItWorks() {
   return (
-    <section id="how-it-works" className="bg-card/30 py-24">
+    <section id="how-it-works" className="border-y border-border/70 bg-card/40 py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto mb-16 max-w-2xl text-center">
-          <h2 className="mb-4 text-3xl font-bold tracking-tight text-foreground sm:text-4xl text-balance">
+        <div className="mb-14 max-w-xl">
+          <p className="mb-3 font-mono text-xs tracking-[0.25em] text-secondary uppercase">
             How it works
-          </h2>
-          <p className="text-lg text-muted-foreground">
-            Three simple steps to transform your productivity
           </p>
+          <h2 className="font-display text-3xl font-bold tracking-tight text-balance sm:text-4xl">
+            A daily loop, not a miracle fix.
+          </h2>
         </div>
 
-        <div className="relative">
-          {/* Connection line */}
-          <div className="absolute top-24 left-0 right-0 hidden h-0.5 bg-gradient-to-r from-transparent via-border to-transparent lg:block" />
-
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-3">
-            {steps.map((step, index) => (
-              <div key={index} className="relative text-center">
-                {/* Step indicator */}
-                <div className="mx-auto mb-6 flex h-12 w-12 items-center justify-center rounded-full border-2 border-primary bg-background text-sm font-bold text-primary">
-                  {step.step}
-                </div>
-
-                {/* Icon */}
-                <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-primary/20 to-secondary/20">
-                  <step.icon className="h-8 w-8 text-primary" />
-                </div>
-
-                {/* Content */}
-                <h3 className="mb-3 text-xl font-semibold text-foreground">
-                  {step.title}
-                </h3>
-                <p className="text-muted-foreground leading-relaxed">
-                  {step.description}
-                </p>
-              </div>
-            ))}
-          </div>
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-3">
+          {steps.map((step) => (
+            <div key={step.step} className="border-t border-border/70 pt-8">
+              <span className="mb-5 block h-2 w-2 rotate-45 bg-secondary box-glow-cyan" />
+              <p className="mb-3 font-mono text-xs tracking-widest text-muted-foreground">
+                {step.step}
+              </p>
+              <h3 className="mb-3 font-display text-xl font-semibold text-foreground">
+                {step.title}
+              </h3>
+              <p className="text-sm leading-relaxed text-muted-foreground">
+                {step.description}
+              </p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

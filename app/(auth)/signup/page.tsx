@@ -44,11 +44,17 @@ export default function SignupPage() {
 
   if (success) {
     return (
-      <Card className="w-full max-w-md border-border bg-card/50 backdrop-blur-xl">
+      <Card className="corner-cut w-full max-w-md border-border bg-card/70 shadow-none">
         <CardHeader className="text-center">
-          <CardTitle className="text-2xl text-foreground">Check your email</CardTitle>
+          <p className="mb-2 font-mono text-xs tracking-[0.25em] text-secondary uppercase">
+            Awaiting verification
+          </p>
+          <CardTitle className="font-display text-2xl text-foreground">
+            Check your email
+          </CardTitle>
           <CardDescription>
-            We sent a confirmation link to your email. Click it to activate your account.
+            A confirmation link is on its way. Click it to activate your
+            account, then log in.
           </CardDescription>
         </CardHeader>
       </Card>
@@ -56,10 +62,15 @@ export default function SignupPage() {
   }
 
   return (
-    <Card className="w-full max-w-md border-border bg-card/50 backdrop-blur-xl">
+    <Card className="corner-cut w-full max-w-md border-border bg-card/70 shadow-none">
       <CardHeader className="text-center">
-        <CardTitle className="text-2xl text-foreground">Create an account</CardTitle>
-        <CardDescription>Start beating procrastination today</CardDescription>
+        <p className="mb-2 font-mono text-xs tracking-[0.25em] text-secondary uppercase">
+          Initiation // New player
+        </p>
+        <CardTitle className="font-display text-2xl text-foreground">
+          Create your account
+        </CardTitle>
+        <CardDescription>Set up a system, not another to-do app</CardDescription>
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit}>
@@ -70,9 +81,9 @@ export default function SignupPage() {
                 id="email"
                 name="email"
                 type="email"
-                placeholder="john@example.com"
+                placeholder="you@example.com"
                 required
-                className="border-border bg-background"
+                className="rounded-sm border-border bg-background"
               />
             </Field>
             <Field>
@@ -83,36 +94,39 @@ export default function SignupPage() {
                 type="password"
                 placeholder="Create a password"
                 required
-                className="border-border bg-background"
+                className="rounded-sm border-border bg-background"
               />
             </Field>
             <Field>
-              <FieldLabel htmlFor="confirmPassword">Confirm Password</FieldLabel>
+              <FieldLabel htmlFor="confirmPassword">Confirm password</FieldLabel>
               <Input
                 id="confirmPassword"
                 name="confirmPassword"
                 type="password"
                 placeholder="Repeat your password"
                 required
-                className="border-border bg-background"
+                className="rounded-sm border-border bg-background"
               />
             </Field>
           </FieldGroup>
 
-          {error && <p className="mt-2 text-sm text-red-500">{error}</p>}
+          {error && <p className="mt-2 text-sm text-destructive">{error}</p>}
 
           <Button
             type="submit"
-            className="mt-6 w-full bg-primary hover:bg-primary/90"
+            className="mt-6 w-full rounded-sm font-mono text-sm tracking-widest uppercase bg-primary text-primary-foreground hover:bg-primary/90"
             disabled={isLoading}
           >
-            {isLoading ? "Creating account..." : "Sign Up"}
+            {isLoading ? "Opening..." : "Enter the system"}
           </Button>
         </form>
 
-        <p className="mt-6 text-center text-sm text-muted-foreground">
-          Already have an account?{" "}
-          <Link href="/login" className="font-medium text-foreground hover:text-primary">
+        <p className="mt-6 text-center font-mono text-xs text-muted-foreground">
+          Already inside?{" "}
+          <Link
+            href="/login"
+            className="font-medium text-foreground hover:text-primary"
+          >
             Sign in
           </Link>
         </p>

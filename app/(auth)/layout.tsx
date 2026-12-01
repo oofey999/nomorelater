@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { Logo } from "@/components/logo"
+import { Wordmark } from "@/components/wordmark"
 
 export default function AuthLayout({
   children,
@@ -8,25 +8,29 @@ export default function AuthLayout({
 }) {
   return (
     <div className="relative flex min-h-screen flex-col items-center justify-center bg-background p-4">
-      {/* Background Effects */}
-      <div className="absolute inset-0 -z-10 overflow-hidden">
-        <div className="absolute top-1/4 left-1/4 h-96 w-96 rounded-full bg-primary/10 blur-3xl" />
-        <div className="absolute bottom-1/4 right-1/4 h-96 w-96 rounded-full bg-secondary/10 blur-3xl" />
-      </div>
+      {/* Blueprint grid */}
+      <div className="absolute inset-0 -z-10 grid-bg" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-background via-background/85 to-background" />
 
       <Link href="/" className="mb-8">
-        <Logo />
+        <Wordmark />
       </Link>
 
       {children}
 
-      <p className="mt-8 text-center text-sm text-muted-foreground">
+      <p className="mt-8 text-center font-mono text-xs text-muted-foreground">
         By continuing, you agree to our{" "}
-        <Link href="#" className="text-foreground underline underline-offset-4 hover:text-primary">
-          Terms of Service
+        <Link
+          href="#"
+          className="text-foreground underline underline-offset-4 hover:text-primary"
+        >
+          Terms
         </Link>{" "}
         and{" "}
-        <Link href="#" className="text-foreground underline underline-offset-4 hover:text-primary">
+        <Link
+          href="#"
+          className="text-foreground underline underline-offset-4 hover:text-primary"
+        >
           Privacy Policy
         </Link>
       </p>

@@ -5,6 +5,15 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { PieChart, Pie, Cell, ResponsiveContainer, Legend, Tooltip } from "recharts"
 import { createClient } from "@/lib/supabase"
 
+const tooltipStyle = {
+  backgroundColor: "#0E0D19",
+  border: "1px solid #2A2648",
+  borderRadius: "4px",
+  color: "#ECEAE7",
+  fontSize: "12px",
+  fontFamily: "JetBrains Mono",
+}
+
 export function CategoryChart() {
   const [data, setData] = useState<any[]>([])
   const supabase = createClient()
@@ -21,9 +30,9 @@ export function CategoryChart() {
 
       if (allTasks) {
         const priorities = [
-          { name: "High Priority", value: 0, color: "#EF4444" },
-          { name: "Medium Priority", value: 0, color: "#EAB308" },
-          { name: "Low Priority", value: 0, color: "#22C55E" },
+          { name: "High Priority", value: 0, color: "#FF5470" },
+          { name: "Medium Priority", value: 0, color: "#D9A441" },
+          { name: "Low Priority", value: 0, color: "#4DE1FF" },
         ]
 
         allTasks.forEach((task: any) => {
@@ -41,8 +50,11 @@ export function CategoryChart() {
   return (
     <Card className="border-border bg-card">
       <CardHeader>
-        <CardTitle className="text-lg text-foreground">
-          Tasks by Priority
+        <p className="mb-1 font-mono text-[10px] tracking-[0.25em] text-secondary uppercase">
+          Load scan // priority mix
+        </p>
+        <CardTitle className="font-display text-lg text-foreground">
+          Tasks by priority
         </CardTitle>
       </CardHeader>
       <CardContent>
@@ -64,12 +76,7 @@ export function CategoryChart() {
                   ))}
                 </Pie>
                 <Tooltip
-                  contentStyle={{
-                    backgroundColor: "#1A1D2E",
-                    border: "1px solid #2D3148",
-                    borderRadius: "8px",
-                    color: "#fff",
-                  }}
+                  contentStyle={tooltipStyle}
                   formatter={(value: number) => [value, "Tasks"]}
                 />
                 <Legend
@@ -77,15 +84,15 @@ export function CategoryChart() {
                   align="right"
                   verticalAlign="middle"
                   iconType="circle"
-                  iconSize={10}
+                  iconSize={8}
                   formatter={(value) => (
-                    <span className="text-sm text-muted-foreground">{value}</span>
+                    <span className="font-mono text-xs text-muted-foreground">{value}</span>
                   )}
                 />
               </PieChart>
             </ResponsiveContainer>
           ) : (
-            <div className="flex h-full items-center justify-center text-muted-foreground">
+            <div className="flex h-full items-center justify-center font-mono text-sm text-muted-foreground">
               No tasks to display
             </div>
           )}

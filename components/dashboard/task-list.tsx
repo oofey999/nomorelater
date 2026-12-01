@@ -3,7 +3,6 @@
 import { useState, useEffect } from "react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Checkbox } from "@/components/ui/checkbox"
-import { Badge } from "@/components/ui/badge"
 import { Clock, Plus, Trash2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -25,9 +24,9 @@ interface Task {
 }
 
 const priorityConfig: Record<Priority, { label: string; className: string }> = {
-  high:   { label: "High",   className: "bg-red-500/10 text-red-400 border-red-500/20" },
-  medium: { label: "Medium", className: "bg-yellow-500/10 text-yellow-400 border-yellow-500/20" },
-  low:    { label: "Low",    className: "bg-green-500/10 text-green-400 border-green-500/20" },
+  high:   { label: "High",   className: "text-[#FF5470]" },
+  medium: { label: "Medium", className: "text-[#D9A441]" },
+  low:    { label: "Low",    className: "text-[#4DE1FF]" },
 }
 
 const XP_BY_PRIORITY: Record<Priority, number> = {
@@ -149,60 +148,82 @@ export function TaskList({ onXPChange }: TaskListProps) {
 
       <Card className="border-border bg-card">
         <CardHeader className="flex flex-row items-center justify-between">
-          <CardTitle className="text-lg text-foreground">Today&apos;s Priority List</CardTitle>
+          <div>
+            <p className="mb-1 font-mono text-[10px] tracking-[0.25em] text-secondary uppercase">
+              Task queue
+            </p>
+            <CardTitle className="font-display text-lg text-foreground">
+              Today&apos;s list
+            </CardTitle>
+          </div>
           <Button
             size="sm"
-            className="bg-primary hover:bg-primary/90"
+            className="rounded-sm font-mono text-xs tracking-widest uppercase bg-primary text-primary-foreground hover:bg-primary/90"
             onClick={() => setShowInput(true)}
           >
             <Plus className="mr-2 h-4 w-4" />
-            Add Task
+            Add
           </Button>
         </CardHeader>
         <CardContent>
           {showInput && (
-            <div className="mb-4 flex gap-2">
+            <div className="mb-5 flex flex-col gap-2 border border-border bg-background p-3 rounded-sm sm:flex-row sm:items-center">
               <Input
-                placeholder="Task title..."
+                placeholder="What needs doing?"
                 value={newTask}
                 onChange={(e) => setNewTask(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && addTask()}
-                className="border-border bg-background"
+                className="rounded-sm border-border bg-background"
                 autoFocus
               />
               <select
                 value={newPriority}
                 onChange={(e) => setNewPriority(e.target.value as Priority)}
-                className="px-3 border border-border rounded-md bg-background text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                className="rounded-sm border border-border bg-background px-3 py-2 font-mono text-xs tracking-widest text-foreground uppercase focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
               >
                 <option value="high">High</option>
                 <option value="medium">Medium</option>
                 <option value="low">Low</option>
               </select>
-              <Button onClick={addTask} className="bg-primary hover:bg-primary/90">Add</Button>
-              <Button variant="outline" onClick={() => setShowInput(false)}>Cancel</Button>
+              <Button
+                onClick={addTask}
+                className="rounded-sm font-mono text-xs tracking-widest uppercase bg-primary text-primary-foreground hover:bg-primary/90"
+              >
+                Save
+              </Button>
+              <Button
+                variant="outline"
+                onClick={() => setShowInput(false)}
+                className="rounded-sm font-mono text-xs tracking-widest uppercase"
+              >
+                Cancel
+              </Button>
             </div>
           )}
 
           {loading ? (
-            <p className="text-sm text-muted-foreground">Loading tasks...</p>
+            <p className="font-mono text-sm text-muted-foreground">
+              Loading queue...
+            </p>
           ) : tasks.length === 0 ? (
-            <p className="text-sm text-muted-foreground">No tasks yet. Add one above!</p>
+            <p className="font-mono text-sm text-muted-foreground">
+              Queue empty. Slot the first task in.
+            </p>
           ) : (
             <ul className="flex flex-col gap-2">
               {tasks.map((task) => (
                 <li
                   key={task.id}
                   className={cn(
-                    "group flex items-center gap-3 rounded-lg border border-border bg-background/50 p-3 transition-all",
-                    task.completed && "opacity-60",
-                    !task.completed && isOverdue(task) && "border-red-500/30 bg-red-500/5"
+                    "group flex items-center gap-3 rounded-sm border border-border bg-background/60 px-3 py-3 transition-colors",
+                    task.completed && "opacity-50",
+                    !task.completed && isOverdue(task) && "border-[#FF5470]/40 bg-[#FF5470]/5"
                   )}
                 >
                   <Checkbox
                     checked={task.completed}
                     onCheckedChange={() => toggleTask(task.id, task.completed)}
-                    className="border-border data-[state=checked]:bg-secondary data-[state=checked]:border-secondary"
+                    className="rounded-sm border-border data-[state=checked]:bg-secondary data-[state=checked]:border-secondary"
                   />
                   <span
                     className={cn(
@@ -211,23 +232,23 @@ export function TaskList({ onXPChange }: TaskListProps) {
                     )}
                   >
                     {task.title}
+                  </span>
+                  <span className="font-mono text-[10px] tracking-widest uppercase">
+                    <span className={priorityConfig[task.priority].className}>
+                      {priorityConfig[task.priority].label}
+                    </span>
                     {!task.completed && isOverdue(task) && (
-                      <span className="ml-2 text-xs text-red-400">overdue</span>
+                      <span className="ml-2 text-[#FF5470]">overdue</span>
                     )}
                   </span>
-                  <Badge
-                    variant="outline"
-                    className={cn("text-xs", priorityConfig[task.priority].className)}
-                  >
-                    {priorityConfig[task.priority].label}
-                  </Badge>
-                  <div className="flex items-center gap-1 text-sm text-muted-foreground">
+                  <span className="hidden items-center gap-1 font-mono text-xs text-muted-foreground sm:flex">
                     <Clock className="h-3.5 w-3.5" />
                     {task.duration}
-                  </div>
+                  </span>
                   <button
                     onClick={() => deleteTask(task.id)}
-                    className="opacity-0 group-hover:opacity-100 transition-opacity text-muted-foreground hover:text-red-400"
+                    className="opacity-0 transition-opacity text-muted-foreground group-hover:opacity-100 hover:text-destructive"
+                    aria-label="Delete task"
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>

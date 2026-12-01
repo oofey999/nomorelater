@@ -76,7 +76,7 @@ export async function awardXP(
   }
 
   // Upsert back to Supabase
-  await supabase.from("user_xp").upsert(
+  const { error: upsertError } = await supabase.from("user_xp").upsert(
     {
       user_id: userId,
       xp,
@@ -86,6 +86,10 @@ export async function awardXP(
     },
     { onConflict: "user_id" }
   )
+
+  if (upsertError) {
+    console.error("Error updating XP in Supabase:", upsertError)
+  }
 
   return {
     xp,
@@ -136,7 +140,7 @@ export async function awardDailyLoginXP(
     level++
   }
 
-  await supabase.from("user_xp").upsert(
+  const { error: dailyUpsertError } = await supabase.from("user_xp").upsert(
     {
       user_id: userId,
       xp,
@@ -146,6 +150,10 @@ export async function awardDailyLoginXP(
     },
     { onConflict: "user_id" }
   )
+
+  if (dailyUpsertError) {
+    console.error("Error awarding daily XP in Supabase:", dailyUpsertError)
+  }
 
   return {
     xp,

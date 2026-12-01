@@ -1,25 +1,39 @@
 "use client"
 
-import { BookOpen, Target, Infinity } from "lucide-react"
-
 const stats = [
-  { title: "Organize Wisely", desc: "Prioritize what matters most", icon: Target },
-  { title: "CBT Methods", desc: "Built on cognitive behavioral therapy", icon: BookOpen },
-  { title: "Track Progress", desc: "Analyze your habits over time", icon: Infinity },
+  {
+    index: "01",
+    title: "Organize wisely",
+    desc: "Prioritize what matters, not what's loudest.",
+  },
+  {
+    index: "02",
+    title: "Built on CBT",
+    desc: "Exercises grounded in cognitive behavioral therapy.",
+  },
+  {
+    index: "03",
+    title: "Track the loop",
+    desc: "See your patterns, then break the bad ones.",
+  },
 ]
 
 export function Stats() {
   return (
-    <section className="border-y border-border bg-card/30 py-16">
+    <section className="border-y border-border/70 bg-card/40">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-3">
-          {stats.map((stat, index) => (
-            <div key={index} className="text-center flex flex-col items-center">
-              <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10 text-primary mb-4">
-                <stat.icon className="h-6 w-6" />
-              </div>
-              <h3 className="text-xl font-bold text-foreground">{stat.title}</h3>
-              <p className="mt-2 text-sm text-muted-foreground">{stat.desc}</p>
+        <div className="grid grid-cols-1 divide-y divide-border/70 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+          {stats.map((stat) => (
+            <div key={stat.index} className="px-2 py-10 sm:px-8">
+              <p className="mb-3 font-mono text-xs text-secondary">
+                {stat.index}
+              </p>
+              <h3 className="font-display text-lg font-semibold text-foreground">
+                {stat.title}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                {stat.desc}
+              </p>
             </div>
           ))}
         </div>

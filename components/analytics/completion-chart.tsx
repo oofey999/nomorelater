@@ -13,6 +13,15 @@ import {
 } from "recharts"
 import { createClient } from "@/lib/supabase"
 
+const tooltipStyle = {
+  backgroundColor: "#0E0D19",
+  border: "1px solid #2A2648",
+  borderRadius: "4px",
+  color: "#ECEAE7",
+  fontSize: "12px",
+  fontFamily: "JetBrains Mono",
+}
+
 export function CompletionChart() {
   const [data, setData] = useState<any[]>([])
   const supabase = createClient()
@@ -59,8 +68,11 @@ export function CompletionChart() {
   return (
     <Card className="border-border bg-card">
       <CardHeader>
-        <CardTitle className="text-lg text-foreground">
-          Task Completion Over Time
+        <p className="mb-1 font-mono text-[10px] tracking-[0.25em] text-secondary uppercase">
+          Completion curve // 30 days
+        </p>
+        <CardTitle className="font-display text-lg text-foreground">
+          Done vs. planned
         </CardTitle>
       </CardHeader>
       <CardContent>
@@ -69,48 +81,41 @@ export function CompletionChart() {
             <LineChart data={data}>
               <CartesianGrid
                 strokeDasharray="3 3"
-                stroke="#2D3148"
+                stroke="#26244A"
                 vertical={false}
               />
               <XAxis
                 dataKey="date"
                 axisLine={false}
                 tickLine={false}
-                tick={{ fill: "#9CA3AF", fontSize: 12 }}
+                tick={{ fill: "#8E8AA8", fontSize: 11, fontFamily: "JetBrains Mono" }}
                 interval="preserveStartEnd"
               />
               <YAxis
                 axisLine={false}
                 tickLine={false}
-                tick={{ fill: "#9CA3AF", fontSize: 12 }}
+                tick={{ fill: "#8E8AA8", fontSize: 11, fontFamily: "JetBrains Mono" }}
                 allowDecimals={false}
               />
-              <Tooltip
-                contentStyle={{
-                  backgroundColor: "#1A1D2E",
-                  border: "1px solid #2D3148",
-                  borderRadius: "8px",
-                  color: "#fff",
-                }}
-                labelStyle={{ color: "#9CA3AF" }}
-              />
+              <Tooltip contentStyle={tooltipStyle} labelStyle={{ color: "#8E8AA8" }} />
               <Line
                 type="monotone"
                 dataKey="completed"
                 name="Completed"
-                stroke="#7C3AED"
+                stroke="#7C6CFF"
                 strokeWidth={2}
                 dot={false}
-                activeDot={{ r: 6, fill: "#7C3AED" }}
+                activeDot={{ r: 5, fill: "#7C6CFF" }}
               />
               <Line
                 type="monotone"
                 dataKey="total"
-                name="Total Tasks"
-                stroke="#00D4AA"
+                name="Planned"
+                stroke="#4DE1FF"
                 strokeWidth={2}
+                strokeDasharray="4 4"
                 dot={false}
-                activeDot={{ r: 6, fill: "#00D4AA" }}
+                activeDot={{ r: 5, fill: "#4DE1FF" }}
               />
             </LineChart>
           </ResponsiveContainer>

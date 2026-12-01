@@ -13,8 +13,8 @@ const trendIcons = {
 }
 
 const trendColors = {
-  up: "text-secondary",
-  down: "text-red-400",
+  up: "text-[#4DE1FF]",
+  down: "text-[#FF5470]",
   neutral: "text-muted-foreground",
 }
 
@@ -89,7 +89,7 @@ export function WeeklyReport() {
         ]
         
         setReportData(data)
-        setSummaryText(`You completed ${thisWeekCompleted} tasks over the last 7 days. Keep it up and maintain your momentum!`)
+        setSummaryText(`You closed ${thisWeekCompleted} tasks in the last 7 days. Keep the loop turning.`)
       }
     }
     fetchData()
@@ -98,28 +98,39 @@ export function WeeklyReport() {
   return (
     <Card className="border-border bg-card">
       <CardHeader className="flex flex-row items-center justify-between">
-        <CardTitle className="text-lg text-foreground">Weekly Report</CardTitle>
-        <Button variant="outline" size="sm" className="border-border bg-transparent hover:bg-card">
+        <div>
+          <p className="mb-1 font-mono text-[10px] tracking-[0.25em] text-secondary uppercase">
+            Status report // 7 days
+          </p>
+          <CardTitle className="font-display text-lg text-foreground">
+            Weekly report
+          </CardTitle>
+        </div>
+        <Button
+          variant="outline"
+          size="sm"
+          className="rounded-sm border-border bg-transparent font-mono text-xs tracking-widest uppercase hover:bg-accent"
+          onClick={() => typeof window !== "undefined" && window.print()}
+        >
           <Download className="mr-2 h-4 w-4" />
-          Download PDF
+          Export
         </Button>
       </CardHeader>
       <CardContent>
         {reportData.length > 0 ? (
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+          <div className="grid grid-cols-2 gap-px border border-border/70 bg-border/40 sm:grid-cols-4">
             {reportData.map((item) => {
               const TrendIcon = trendIcons[item.trend as keyof typeof trendIcons]
               return (
-                <div
-                  key={item.metric}
-                  className="rounded-lg border border-border bg-background/50 p-4"
-                >
-                  <p className="text-sm text-muted-foreground">{item.metric}</p>
-                  <p className="mt-1 text-2xl font-bold text-foreground">
+                <div key={item.metric} className="bg-card p-4">
+                  <p className="font-mono text-[10px] tracking-widest text-muted-foreground uppercase">
+                    {item.metric}
+                  </p>
+                  <p className="mt-2 font-display text-2xl font-bold text-foreground">
                     {item.value}
                   </p>
                   <div
-                    className={`mt-2 flex items-center gap-1 text-sm ${
+                    className={`mt-2 flex items-center gap-1 font-mono text-xs ${
                       trendColors[item.trend as keyof typeof trendColors]
                     }`}
                   >
@@ -131,14 +142,16 @@ export function WeeklyReport() {
             })}
           </div>
         ) : (
-          <div className="flex h-32 items-center justify-center text-muted-foreground">
+          <div className="flex h-32 items-center justify-center font-mono text-sm text-muted-foreground">
             Loading report data...
           </div>
         )}
 
-        <div className="mt-6 rounded-lg border border-primary/20 bg-primary/5 p-4">
-          <h4 className="font-medium text-foreground">Weekly Summary</h4>
-          <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
+        <div className="mt-6 border-l-2 border-primary/70 bg-primary/5 p-4">
+          <h4 className="font-mono text-[10px] tracking-[0.25em] text-primary uppercase">
+            Summary
+          </h4>
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
             {summaryText}
           </p>
         </div>

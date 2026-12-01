@@ -19,7 +19,7 @@ function ProgressRing({ percentage }: { percentage: number }) {
         r={radius}
         fill="none"
         stroke="currentColor"
-        strokeWidth="6"
+        strokeWidth="5"
         className="text-border"
       />
       <circle
@@ -28,10 +28,10 @@ function ProgressRing({ percentage }: { percentage: number }) {
         r={radius}
         fill="none"
         stroke="currentColor"
-        strokeWidth="6"
+        strokeWidth="5"
         strokeDasharray={circumference}
         strokeDashoffset={offset}
-        strokeLinecap="round"
+        strokeLinecap="butt"
         className="text-primary transition-all duration-1000"
       />
     </svg>
@@ -143,17 +143,17 @@ export function StatCards({ xpRefreshKey = 0 }: StatCardsProps) {
 
   const statsList = [
     {
-      title: "Tasks Completed Today",
-      value: loading ? "-" : String(completedToday),
-      subtitle: `out of ${totalToday} tasks`,
+      title: "Completed / today",
+      value: loading ? "—" : String(completedToday),
+      subtitle: `of ${totalToday} tasks`,
       icon: CheckCircle2,
       color: "text-secondary",
       bgColor: "bg-secondary/10",
     },
     {
-      title: "Focus Score",
-      value: loading ? "-" : `${focusScore}%`,
-      subtitle: "all-time completion rate",
+      title: "Focus score",
+      value: loading ? "—" : `${focusScore}%`,
+      subtitle: "all-time completion",
       icon: Target,
       color: "text-primary",
       bgColor: "bg-primary/10",
@@ -162,11 +162,11 @@ export function StatCards({ xpRefreshKey = 0 }: StatCardsProps) {
     },
     {
       title: "Streak",
-      value: loading ? "-" : String(streak),
+      value: loading ? "—" : String(streak),
       subtitle: "days in a row",
       icon: Flame,
-      color: "text-orange-500",
-      bgColor: "bg-orange-500/10",
+      color: "text-[#D9A441]",
+      bgColor: "bg-[#D9A441]/10",
     },
   ]
 
@@ -175,11 +175,11 @@ export function StatCards({ xpRefreshKey = 0 }: StatCardsProps) {
       {statsList.map((stat) => (
         <Card key={stat.title} className="border-border bg-card">
           <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">
+            <CardTitle className="font-mono text-xs font-medium tracking-widest text-muted-foreground uppercase">
               {stat.title}
             </CardTitle>
             <div
-              className={`flex h-10 w-10 items-center justify-center rounded-lg ${stat.bgColor}`}
+              className={`flex h-10 w-10 items-center justify-center rounded-sm border border-border ${stat.bgColor}`}
             >
               <stat.icon className={`h-5 w-5 ${stat.color}`} />
             </div>
@@ -189,56 +189,60 @@ export function StatCards({ xpRefreshKey = 0 }: StatCardsProps) {
               {stat.ring ? (
                 <div className="relative">
                   <ProgressRing percentage={stat.ringValue || 0} />
-                  <span className="absolute inset-0 flex items-center justify-center text-lg font-bold text-foreground">
+                  <span className="absolute inset-0 flex items-center justify-center font-display text-lg font-bold text-foreground">
                     {stat.value}
                   </span>
                 </div>
               ) : (
-                <span className="text-4xl font-bold text-foreground">
+                <span className="font-display text-4xl font-bold text-foreground">
                   {stat.value}
                 </span>
               )}
             </div>
-            <p className="mt-2 text-sm text-muted-foreground">{stat.subtitle}</p>
+            <p className="mt-2 font-mono text-xs text-muted-foreground">
+              {stat.subtitle}
+            </p>
           </CardContent>
         </Card>
       ))}
 
-      {/* ── XP / Level Card ── */}
+      {/* ── Level / XP card ── */}
       <Card className="border-border bg-card">
         <CardHeader className="flex flex-row items-center justify-between pb-2">
-          <CardTitle className="text-sm font-medium text-muted-foreground">
+          <CardTitle className="font-mono text-xs font-medium tracking-widest text-muted-foreground uppercase">
             Level &amp; XP
           </CardTitle>
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-violet-500/10">
-            <Zap className="h-5 w-5 text-violet-400" />
+          <div className="flex h-10 w-10 items-center justify-center rounded-sm border border-border bg-primary/10">
+            <Zap className="h-5 w-5 text-primary" />
           </div>
         </CardHeader>
         <CardContent>
           {xpLoading ? (
-            <span className="text-4xl font-bold text-foreground">—</span>
+            <span className="font-display text-3xl font-bold text-foreground">—</span>
           ) : (
             <>
-              <span className="text-3xl font-bold text-foreground">
-                Lv.{level}
-              </span>
-              <p className="mt-0.5 text-sm font-medium text-violet-400">
-                {getLevelTitle(level)}
-              </p>
+              <div className="flex items-baseline gap-2">
+                <span className="font-display text-3xl font-bold text-foreground">
+                  LVL {level}
+                </span>
+                <span className="font-mono text-xs tracking-widest text-primary uppercase text-glow">
+                  {getLevelTitle(level)}
+                </span>
+              </div>
 
               {/* Progress bar */}
-              <div className="mt-3">
-                <div className="mb-1 flex justify-between text-xs text-muted-foreground">
+              <div className="mt-4">
+                <div className="mb-1 flex justify-between font-mono text-[10px] text-muted-foreground">
                   <span>{xp} XP</span>
                   <span>{xpForNext} XP</span>
                 </div>
-                <div className="h-2 w-full overflow-hidden rounded-full bg-border">
+                <div className="h-1 w-full overflow-hidden rounded-full bg-border">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-violet-500 to-pink-500 transition-all duration-700"
+                    className="h-full rounded-full bg-gradient-to-r from-primary to-secondary transition-all duration-700"
                     style={{ width: `${xpPercent}%` }}
                   />
                 </div>
-                <p className="mt-1 text-right text-xs text-muted-foreground">
+                <p className="mt-1 text-right font-mono text-[10px] text-muted-foreground">
                   {xpPercent}% to next level
                 </p>
               </div>

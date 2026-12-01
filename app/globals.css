@@ -3,81 +3,82 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* NoMoLater Dark Theme - Always dark */
+/* NoMoLater — "The System" theme. Always dark. */
 :root {
-  --background: #0D0F1A;
-  --foreground: #FFFFFF;
-  --card: #1A1D2E;
-  --card-foreground: #FFFFFF;
-  --popover: #1A1D2E;
-  --popover-foreground: #FFFFFF;
-  --primary: #7C3AED;
-  --primary-foreground: #FFFFFF;
-  --secondary: #00D4AA;
-  --secondary-foreground: #0D0F1A;
-  --muted: #1A1D2E;
-  --muted-foreground: #9CA3AF;
-  --accent: #00D4AA;
-  --accent-foreground: #0D0F1A;
-  --destructive: #EF4444;
-  --destructive-foreground: #FFFFFF;
-  --border: #2D3148;
-  --input: #1A1D2E;
-  --ring: #7C3AED;
-  --chart-1: #7C3AED;
-  --chart-2: #00D4AA;
-  --chart-3: #F59E0B;
-  --chart-4: #EC4899;
-  --chart-5: #3B82F6;
-  --radius: 0.75rem;
-  --sidebar: #0D0F1A;
-  --sidebar-foreground: #FFFFFF;
-  --sidebar-primary: #7C3AED;
-  --sidebar-primary-foreground: #FFFFFF;
-  --sidebar-accent: #1A1D2E;
-  --sidebar-accent-foreground: #FFFFFF;
-  --sidebar-border: #2D3148;
-  --sidebar-ring: #7C3AED;
+  --background: #07070d;
+  --foreground: #eceae7;
+  --card: #0e0d19;
+  --card-foreground: #eceae7;
+  --popover: #0e0d19;
+  --popover-foreground: #eceae7;
+  --primary: #7c6cff;
+  --primary-foreground: #07070d;
+  --secondary: #4de1ff;
+  --secondary-foreground: #04131b;
+  --muted: #141228;
+  --muted-foreground: #8e8aa8;
+  --accent: #151228;
+  --accent-foreground: #eceae7;
+  --destructive: #ff5470;
+  --destructive-foreground: #ffffff;
+  --border: #26244a;
+  --input: #26244a;
+  --ring: #7c6cff;
+  --chart-1: #7c6cff;
+  --chart-2: #4de1ff;
+  --chart-3: #d9a441;
+  --chart-4: #ee6b97;
+  --chart-5: #6d7cff;
+  --radius: 0.5rem;
+  --sidebar: #07070d;
+  --sidebar-foreground: #eceae7;
+  --sidebar-primary: #7c6cff;
+  --sidebar-primary-foreground: #07070d;
+  --sidebar-accent: #151228;
+  --sidebar-accent-foreground: #eceae7;
+  --sidebar-border: #26244a;
+  --sidebar-ring: #7c6cff;
 }
 
 .dark {
-  --background: #0D0F1A;
-  --foreground: #FFFFFF;
-  --card: #1A1D2E;
-  --card-foreground: #FFFFFF;
-  --popover: #1A1D2E;
-  --popover-foreground: #FFFFFF;
-  --primary: #7C3AED;
-  --primary-foreground: #FFFFFF;
-  --secondary: #00D4AA;
-  --secondary-foreground: #0D0F1A;
-  --muted: #1A1D2E;
-  --muted-foreground: #9CA3AF;
-  --accent: #00D4AA;
-  --accent-foreground: #0D0F1A;
-  --destructive: #EF4444;
-  --destructive-foreground: #FFFFFF;
-  --border: #2D3148;
-  --input: #1A1D2E;
-  --ring: #7C3AED;
-  --chart-1: #7C3AED;
-  --chart-2: #00D4AA;
-  --chart-3: #F59E0B;
-  --chart-4: #EC4899;
-  --chart-5: #3B82F6;
-  --sidebar: #0D0F1A;
-  --sidebar-foreground: #FFFFFF;
-  --sidebar-primary: #7C3AED;
-  --sidebar-primary-foreground: #FFFFFF;
-  --sidebar-accent: #1A1D2E;
-  --sidebar-accent-foreground: #FFFFFF;
-  --sidebar-border: #2D3148;
-  --sidebar-ring: #7C3AED;
+  --background: #07070d;
+  --foreground: #eceae7;
+  --card: #0e0d19;
+  --card-foreground: #eceae7;
+  --popover: #0e0d19;
+  --popover-foreground: #eceae7;
+  --primary: #7c6cff;
+  --primary-foreground: #07070d;
+  --secondary: #4de1ff;
+  --secondary-foreground: #04131b;
+  --muted: #141228;
+  --muted-foreground: #8e8aa8;
+  --accent: #151228;
+  --accent-foreground: #eceae7;
+  --destructive: #ff5470;
+  --destructive-foreground: #ffffff;
+  --border: #26244a;
+  --input: #26244a;
+  --ring: #7c6cff;
+  --chart-1: #7c6cff;
+  --chart-2: #4de1ff;
+  --chart-3: #d9a441;
+  --chart-4: #ee6b97;
+  --chart-5: #6d7cff;
+  --sidebar: #07070d;
+  --sidebar-foreground: #eceae7;
+  --sidebar-primary: #7c6cff;
+  --sidebar-primary-foreground: #07070d;
+  --sidebar-accent: #151228;
+  --sidebar-accent-foreground: #eceae7;
+  --sidebar-border: #26244a;
+  --sidebar-ring: #7c6cff;
 }
 
 @theme inline {
-  --font-sans: 'Geist', 'Geist Fallback';
-  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+  --font-sans: 'Space Grotesk', var(--font-space-grotesk), system-ui, sans-serif;
+  --font-display: 'Space Grotesk', var(--font-space-grotesk), system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', var(--font-jetbrains-mono), ui-monospace, monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -116,11 +117,61 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
+@utility text-glow {
+  text-shadow: 0 0 18px rgb(124 108 255 / 0.55);
+}
+
+@utility text-glow-cyan {
+  text-shadow: 0 0 16px rgb(77 225 255 / 0.5);
+}
+
+@utility box-glow-cyan {
+  box-shadow: 0 0 10px rgb(77 225 255 / 0.7);
+}
+
+@utility box-glow {
+  box-shadow:
+    0 0 0 1px rgb(124 108 255 / 0.25),
+    0 0 24px rgb(124 108 255 / 0.16);
+}
+
+@utility corner-cut {
+  clip-path: polygon(
+    14px 0,
+    100% 0,
+    100% calc(100% - 14px),
+    calc(100% - 14px) 100%,
+    0 100%,
+    0 14px
+  );
+}
+
+@utility corner-cut-sm {
+  clip-path: polygon(
+    10px 0,
+    100% 0,
+    100% calc(100% - 10px),
+    calc(100% - 10px) 100%,
+    0 100%,
+    0 10px
+  );
+}
+
+@utility grid-bg {
+  background-image:
+    linear-gradient(rgb(124 108 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(124 108 255 / 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
   body {
     @apply bg-background text-foreground;
+  }
+  ::selection {
+    background: rgb(124 108 255 / 0.4);
   }
 }

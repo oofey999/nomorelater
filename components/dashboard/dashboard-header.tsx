@@ -43,18 +43,38 @@ export function DashboardHeader({ onXPChange }: DashboardHeaderProps) {
     fetchData()
   }, [])
 
-  const hour = new Date().getHours()
+  const now = new Date()
+  const hour = now.getHours()
   const greeting =
     hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening"
+  const dateStr = now
+    .toLocaleDateString("en-US", {
+      weekday: "short",
+      month: "short",
+      day: "numeric",
+    })
+    .toUpperCase()
 
   return (
-    <div className="mb-8">
-      <h1 className="text-2xl font-bold text-foreground sm:text-3xl">
-        {greeting}, {name}
-      </h1>
-      <p className="mt-1 text-muted-foreground">
-        Let&apos;s make today productive. You have {tasksRemaining}{" "}
-        {tasksRemaining === 1 ? "task" : "tasks"} remaining.
+    <div className="mb-10">
+      <p className="mb-2 font-mono text-xs tracking-[0.25em] text-secondary uppercase">
+        Daily overview // {dateStr}
+      </p>
+      <div className="flex items-end gap-3">
+        <h1 className="font-display text-3xl font-bold tracking-tight text-foreground">
+          {greeting}, {name}
+        </h1>
+        <span className="mb-1.5 h-2 w-2 rotate-45 bg-secondary box-glow-cyan" />
+      </div>
+      <p className="mt-2 font-mono text-sm text-muted-foreground">
+        {tasksRemaining}{" "}
+        {tasksRemaining === 1 ? "task" : "tasks"} on the list. Signal is{" "}
+        <span
+          className={tasksRemaining === 0 ? "text-secondary" : "text-primary"}
+        >
+          {tasksRemaining === 0 ? "clear" : "active"}
+        </span>
+        .
       </p>
     </div>
   )

@@ -7,12 +7,15 @@ export default function AnalyticsPage() {
   return (
     <div className="mx-auto max-w-7xl">
       {/* Header */}
-      <div className="mb-8">
-        <h1 className="text-2xl font-bold text-foreground sm:text-3xl">
+      <div className="mb-10">
+        <p className="mb-2 font-mono text-xs tracking-[0.25em] text-secondary uppercase">
+          Telemetry // Your data
+        </p>
+        <h1 className="font-display text-3xl font-bold tracking-tight text-foreground">
           Analytics
         </h1>
-        <p className="mt-1 text-muted-foreground">
-          Track your productivity patterns and progress over time.
+        <p className="mt-2 font-mono text-sm text-muted-foreground">
+          Patterns over time. Where you stall, what you avoid, where you win.
         </p>
       </div>
 

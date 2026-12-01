@@ -7,7 +7,6 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { FieldGroup, Field, FieldLabel } from "@/components/ui/field"
-import { Separator } from "@/components/ui/separator"
 import { createClient } from "@/lib/supabase"
 
 export default function LoginPage() {
@@ -36,10 +35,15 @@ export default function LoginPage() {
   }
 
   return (
-    <Card className="w-full max-w-md border-border bg-card/50 backdrop-blur-xl">
+    <Card className="corner-cut w-full max-w-md border-border bg-card/70 shadow-none">
       <CardHeader className="text-center">
-        <CardTitle className="text-2xl text-foreground">Welcome back</CardTitle>
-        <CardDescription>Sign in to your account to continue</CardDescription>
+        <p className="mb-2 font-mono text-xs tracking-[0.25em] text-secondary uppercase">
+          Access // Session key
+        </p>
+        <CardTitle className="font-display text-2xl text-foreground">
+          Welcome back
+        </CardTitle>
+        <CardDescription>Sign in to open your system</CardDescription>
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit}>
@@ -50,15 +54,18 @@ export default function LoginPage() {
                 id="email"
                 name="email"
                 type="email"
-                placeholder="john@example.com"
+                placeholder="you@example.com"
                 required
-                className="border-border bg-background"
+                className="rounded-sm border-border bg-background"
               />
             </Field>
             <Field>
               <div className="flex items-center justify-between">
                 <FieldLabel htmlFor="password">Password</FieldLabel>
-                <Link href="#" className="text-sm text-muted-foreground hover:text-foreground">
+                <Link
+                  href="#"
+                  className="font-mono text-xs text-muted-foreground hover:text-foreground"
+                >
                   Forgot password?
                 </Link>
               </div>
@@ -66,35 +73,31 @@ export default function LoginPage() {
                 id="password"
                 name="password"
                 type="password"
-                placeholder="Enter your password"
+                placeholder="••••••••"
                 required
-                className="border-border bg-background"
+                className="rounded-sm border-border bg-background"
               />
             </Field>
           </FieldGroup>
 
-          {error && <p className="mt-2 text-sm text-red-500">{error}</p>}
+          {error && <p className="mt-2 text-sm text-destructive">{error}</p>}
 
           <Button
             type="submit"
-            className="mt-6 w-full bg-primary hover:bg-primary/90"
+            className="mt-6 w-full rounded-sm font-mono text-sm tracking-widest uppercase bg-primary text-primary-foreground hover:bg-primary/90"
             disabled={isLoading}
           >
-            {isLoading ? "Signing in..." : "Sign In"}
+            {isLoading ? "Opening..." : "Sign in"}
           </Button>
         </form>
 
-        <div className="relative my-6">
-          <Separator className="bg-border" />
-          <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 bg-card px-2 text-sm text-muted-foreground">
-            or
-          </span>
-        </div>
-
-        <p className="mt-6 text-center text-sm text-muted-foreground">
-          Don&apos;t have an account?{" "}
-          <Link href="/signup" className="font-medium text-foreground hover:text-primary">
-            Sign up
+        <p className="mt-6 text-center font-mono text-xs text-muted-foreground">
+          No account yet?{" "}
+          <Link
+            href="/signup"
+            className="font-medium text-foreground hover:text-primary"
+          >
+            Register
           </Link>
         </p>
       </CardContent>

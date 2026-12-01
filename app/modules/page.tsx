@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react"
 import { ModuleCard } from "@/components/modules/module-card"
 import { createClient } from "@/lib/supabase"
+import { ModulePlayer } from "@/components/modules/module-player"
+import { LevelUpModal } from "@/components/dashboard/level-up-modal"
 import {
   Wind,
   RotateCcw,
@@ -22,7 +24,7 @@ const initialModules = [
     duration: "5 min",
     difficulty: "Beginner" as const,
     progress: 0,
-    color: "bg-secondary",
+    color: "cyan",
   },
   {
     title: "Breaking the Avoidance Loop",
@@ -31,7 +33,7 @@ const initialModules = [
     duration: "15 min",
     difficulty: "Intermediate" as const,
     progress: 0,
-    color: "bg-primary",
+    color: "violet",
   },
   {
     title: "Reward Yourself Right",
@@ -40,7 +42,7 @@ const initialModules = [
     duration: "12 min",
     difficulty: "Beginner" as const,
     progress: 0,
-    color: "bg-orange-500",
+    color: "gold",
   },
   {
     title: "Goal Setting That Works",
@@ -49,7 +51,7 @@ const initialModules = [
     duration: "20 min",
     difficulty: "Intermediate" as const,
     progress: 0,
-    color: "bg-pink-500",
+    color: "red",
   },
   {
     title: "Defeating Perfectionism",
@@ -58,7 +60,7 @@ const initialModules = [
     duration: "18 min",
     difficulty: "Advanced" as const,
     progress: 0,
-    color: "bg-blue-500",
+    color: "pink",
   },
   {
     title: "Self-Compassion Practice",
@@ -67,7 +69,7 @@ const initialModules = [
     duration: "10 min",
     difficulty: "Beginner" as const,
     progress: 0,
-    color: "bg-secondary",
+    color: "cyan",
   },
   {
     title: "Energy Management",
@@ -76,7 +78,7 @@ const initialModules = [
     duration: "15 min",
     difficulty: "Intermediate" as const,
     progress: 0,
-    color: "bg-primary",
+    color: "violet",
   },
   {
     title: "Cognitive Restructuring",
@@ -85,7 +87,7 @@ const initialModules = [
     duration: "25 min",
     difficulty: "Advanced" as const,
     progress: 0,
-    color: "bg-orange-500",
+    color: "gold",
   },
 ]
 
@@ -97,6 +99,10 @@ export default function ModulesPage() {
     notStarted: initialModules.length,
     totalTime: "0h",
   })
+  const [selectedModule, setSelectedModule] = useState<string | null>(null)
+  const [levelUpData, setLevelUpData] = useState<{ level: number; title: string } | null>(null)
+  const [refetchKey, setRefetchKey] = useState(0)
+
   const supabase = createClient()
 
   useEffect(() => {
@@ -150,46 +156,76 @@ export default function ModulesPage() {
       }
     }
     fetchProgress()
-  }, [])
+  }, [refetchKey])
 
   return (
     <div className="mx-auto max-w-7xl">
       {/* Header */}
       <div className="mb-8">
-        <h1 className="text-2xl font-bold text-foreground sm:text-3xl">
-          CBT Modules
+        <p className="mb-2 font-mono text-xs tracking-[0.25em] text-secondary uppercase">
+          Training // CBT
+        </p>
+        <h1 className="font-display text-3xl font-bold tracking-tight text-foreground">
+          Modules
         </h1>
-        <p className="mt-1 text-muted-foreground">
-          Science-backed exercises to build better productivity habits.
+        <p className="mt-2 font-mono text-sm text-muted-foreground">
+          Science-backed exercises to clear the emotional block that causes
+          procrastination.
         </p>
       </div>
 
       {/* Progress Overview */}
-      <div className="mb-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
-        <div className="rounded-lg border border-border bg-card p-4">
-          <p className="text-sm text-muted-foreground">Completed</p>
-          <p className="text-2xl font-bold text-foreground">{stats.completed}</p>
-        </div>
-        <div className="rounded-lg border border-border bg-card p-4">
-          <p className="text-sm text-muted-foreground">In Progress</p>
-          <p className="text-2xl font-bold text-foreground">{stats.inProgress}</p>
-        </div>
-        <div className="rounded-lg border border-border bg-card p-4">
-          <p className="text-sm text-muted-foreground">Not Started</p>
-          <p className="text-2xl font-bold text-foreground">{stats.notStarted}</p>
-        </div>
-        <div className="rounded-lg border border-border bg-card p-4">
-          <p className="text-sm text-muted-foreground">Total Time</p>
-          <p className="text-2xl font-bold text-foreground">{stats.totalTime}</p>
-        </div>
+      <div className="mb-10 grid grid-cols-2 gap-4 border border-border/70 bg-card/60 p-6 sm:grid-cols-4">
+        {[
+          { label: "Completed", value: stats.completed },
+          { label: "In progress", value: stats.inProgress },
+          { label: "Not started", value: stats.notStarted },
+          { label: "Time logged", value: stats.totalTime },
+        ].map((s, i) => (
+          <div key={s.label} className={i > 0 ? "border-l border-border/40 pl-6" : ""}>
+            <p className="font-mono text-[10px] tracking-widest text-muted-foreground uppercase">
+              {s.label}
+            </p>
+            <p className="mt-1 font-display text-3xl font-bold text-foreground">
+              {s.value}
+            </p>
+          </div>
+        ))}
       </div>
 
       {/* Module Grid */}
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {modules.map((module) => (
-          <ModuleCard key={module.title} {...module} />
+          <ModuleCard
+            key={module.title}
+            {...module}
+            onPlay={() => setSelectedModule(module.title)}
+          />
         ))}
       </div>
+
+      {/* Module Player Modal */}
+      {selectedModule && (
+        <ModulePlayer
+          moduleTitle={selectedModule}
+          isOpen={!!selectedModule}
+          onClose={() => setSelectedModule(null)}
+          onComplete={(newLevelData) => {
+            setRefetchKey((prev) => prev + 1)
+            if (newLevelData) {
+              setLevelUpData(newLevelData)
+            }
+          }}
+        />
+      )}
+
+      {/* Level Up celebration */}
+      {levelUpData && (
+        <LevelUpModal
+          level={levelUpData.level}
+          onDismiss={() => setLevelUpData(null)}
+        />
+      )}
     </div>
   )
 }

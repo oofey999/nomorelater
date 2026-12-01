@@ -1,18 +1,23 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter } from 'next/font/google'
+import { Space_Grotesk, JetBrains_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 
-const inter = Inter({ 
-  subsets: ["latin"],
-  variable: '--font-inter'
-});
+const spaceGrotesk = Space_Grotesk({
+  subsets: ['latin'],
+  variable: '--font-space-grotesk',
+})
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  variable: '--font-jetbrains-mono',
+})
 
 export const metadata: Metadata = {
-  title: 'NoMoLater - Stop Procrastinating. For Real This Time.',
-  description: 'NoMoLater uses behavioral science and smart scheduling to turn your to-do list into done. Based on CBT principles.',
-  generator: 'v0.app',
-  keywords: ['productivity', 'task management', 'anti-procrastination', 'CBT', 'habit tracker'],
+  title: 'NoMoLater — Stop putting it off.',
+  description:
+    'A minimal, science-backed system for people who procrastinate. Tasks, analytics, and CBT exercises that actually close the loop.',
+  keywords: ['procrastination', 'task manager', 'CBT', 'habits', 'productivity'],
   icons: {
     icon: [
       {
@@ -33,7 +38,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#0D0F1A',
+  themeColor: '#07070D',
 }
 
 export default function RootLayout({
@@ -43,7 +48,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${inter.variable} font-sans antialiased bg-background text-foreground`}>
+      <body
+        className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} font-sans antialiased bg-background text-foreground`}
+      >
         {children}
         <Analytics />
       </body>

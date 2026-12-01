@@ -6,34 +6,31 @@ import { Button } from "@/components/ui/button"
 
 export function Hero() {
   return (
-    <section className="relative min-h-screen overflow-hidden pt-32 pb-20">
-      {/* Background Effects */}
-      <div className="absolute inset-0 -z-10">
-        <div className="absolute top-1/4 left-1/4 h-96 w-96 rounded-full bg-primary/20 blur-3xl" />
-        <div className="absolute bottom-1/4 right-1/4 h-96 w-96 rounded-full bg-secondary/20 blur-3xl" />
-      </div>
+    <section className="relative overflow-hidden pt-36 pb-24">
+      {/* Blueprint grid */}
+      <div className="absolute inset-0 -z-10 grid-bg" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-background via-background/80 to-background" />
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-4xl text-center">
-          {/* Badge */}
-          <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-border bg-card/50 px-4 py-2 text-sm text-muted-foreground backdrop-blur-sm">
-            <span className="h-2 w-2 rounded-full bg-secondary animate-pulse" />
-            Based on Cognitive Behavioral Therapy principles
+        <div className="mx-auto max-w-3xl text-center">
+          {/* Eyebrow */}
+          <div className="mb-8 inline-flex items-center gap-3 font-mono text-xs tracking-[0.25em] text-muted-foreground uppercase">
+            <span className="h-1.5 w-1.5 rotate-45 bg-secondary box-glow-cyan" />
+            System // Initialization
+            <span className="h-1.5 w-1.5 rotate-45 bg-secondary box-glow-cyan" />
           </div>
 
           {/* Headline */}
-          <h1 className="mb-6 text-4xl font-bold tracking-tight text-foreground sm:text-5xl md:text-6xl lg:text-7xl text-balance">
-            Stop Procrastinating.{" "}
-            <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
-              For Real This Time.
-            </span>
+          <h1 className="mb-6 font-display text-5xl font-bold tracking-tight text-balance sm:text-6xl md:text-7xl">
+            Stop procrastinating.{" "}
+            <span className="text-primary text-glow">For real this time.</span>
           </h1>
 
           {/* Subheadline */}
-          <p className="mx-auto mb-10 max-w-2xl text-lg text-muted-foreground sm:text-xl leading-relaxed">
-            NoMoLater uses behavioral science and smart scheduling to turn your
-            to-do list into done. Finally, a productivity app that understands
-            how your brain actually works.
+          <p className="mx-auto mb-10 max-w-xl text-lg leading-relaxed text-muted-foreground">
+            Procrastination is an emotions problem, not a time problem.
+            NoMoLater gives you the task list, the analytics, and the CBT
+            exercises to actually close the loop.
           </p>
 
           {/* CTAs */}
@@ -41,10 +38,10 @@ export function Hero() {
             <Button
               size="lg"
               asChild
-              className="group relative h-12 px-8 bg-primary hover:bg-primary/90 shadow-lg shadow-primary/25"
+              className="group h-12 rounded-sm px-8 font-mono text-sm tracking-widest uppercase bg-primary text-primary-foreground hover:bg-primary/90 box-glow"
             >
               <Link href="/signup">
-                Get Started Free
+                Enter the system
                 <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Link>
             </Button>
@@ -52,28 +49,19 @@ export function Hero() {
               size="lg"
               variant="outline"
               asChild
-              className="h-12 px-8 border-border bg-transparent hover:bg-card"
+              className="h-12 rounded-sm px-8 font-mono text-sm tracking-widest uppercase border-border bg-transparent hover:bg-accent"
             >
-              <a href="#how-it-works">See How It Works</a>
+              <a href="#how-it-works">How it works</a>
             </Button>
           </div>
 
-          {/* Core Values */}
-          <div className="mt-16 flex flex-wrap items-center justify-center gap-8 text-sm text-muted-foreground">
-            <div className="flex items-center gap-2">
-              <span className="text-lg font-bold text-foreground">Science-Based</span>
-              <span>Approaches</span>
-            </div>
-            <div className="h-8 w-px bg-border" />
-            <div className="flex items-center gap-2">
-              <span className="text-lg font-bold text-foreground">Privacy First</span>
-              <span>Design</span>
-            </div>
-            <div className="h-8 w-px bg-border" />
-            <div className="flex items-center gap-2">
-              <span className="text-lg font-bold text-foreground">Seamless Sync</span>
-              <span>Across Devices</span>
-            </div>
+          {/* Core values */}
+          <div className="mt-16 flex flex-col items-center justify-center gap-3 font-mono text-xs tracking-widest text-muted-foreground uppercase sm:flex-row sm:gap-0">
+            <span className="px-4">01 / Science-based</span>
+            <span className="hidden h-3 w-px bg-border sm:block" />
+            <span className="px-4">02 / Private by design</span>
+            <span className="hidden h-3 w-px bg-border sm:block" />
+            <span className="px-4">03 / Syncs everywhere</span>
           </div>
         </div>
       </div>
