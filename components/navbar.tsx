@@ -40,7 +40,7 @@ export function Navbar() {
             asChild
             className="rounded-sm font-mono text-xs tracking-widest uppercase box-glow"
           >
-            <Link href="/signup">Enter the system</Link>
+            <Link href="/dashboard">Enter the system</Link>
           </Button>
         </div>
 
@@ -73,7 +73,7 @@ export function Navbar() {
                 asChild
                 className="font-mono text-xs tracking-widest uppercase"
               >
-                <Link href="/signup">Enter the system</Link>
+                <Link href="/dashboard">Enter the system</Link>
               </Button>
             </div>
           </div>

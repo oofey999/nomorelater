@@ -40,7 +40,7 @@ export function Hero() {
               asChild
               className="group h-12 rounded-sm px-8 font-mono text-sm tracking-widest uppercase bg-primary text-primary-foreground hover:bg-primary/90 box-glow"
             >
-              <Link href="/signup">
+              <Link href="/dashboard">
                 Enter the system
                 <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Link>
